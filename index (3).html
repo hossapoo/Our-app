@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Our 가계부</title>
+
+<!-- PWA manifest -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4F6EF7">
+
+<!-- iOS "Add to Home Screen" support -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Our">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: #4F6EF7;
+  }
+  #app-frame {
+    border: none;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #loading {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+  <div id="loading">불러오는 중...</div>
+  <iframe
+    id="app-frame"
+    src="https://script.google.com/macros/s/AKfycbzkUTU8rcTpKB2w2RAdhhbfcYKvLRyimK2shenk7R-T6oR_-Rg5ZrVFjjbpa5vM04JZHA/exec"
+    title="Our 가계부"
+    onload="document.getElementById('loading').style.display='none'"
+  ></iframe>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js').catch(function () {});
+    }
+  </script>
+</body>
+</html>
